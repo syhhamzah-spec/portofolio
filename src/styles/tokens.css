@@ -1,0 +1,73 @@
+/* Modern color-scheme architecture synced with <meta name="color-scheme"> */
+:root {
+  color-scheme: light dark;
+
+  /* Core surfaces (Studio Gallery Alabaster / Studio Darkroom) */
+  --bg-canvas: light-dark(#f7f7f5, #111110);
+  --bg-surface: light-dark(#ffffff, #1b1b19);
+  --bg-muted: light-dark(#efefe9, #232320);
+  --bg-subtle-hover: light-dark(#e7e7df, #2a2a26);
+
+  /* Ink scale (all verified WCAG AA/AAA via contrast-check.py) */
+  --ink-primary: light-dark(#111111, #f5f5f2);
+  --ink-secondary: light-dark(#454542, #b8b8b0);
+  --ink-muted: light-dark(#595954, #8e8e86);
+
+  /* Borders & non-text UI boundaries (>= 3:1 contrast) */
+  --border-strong: light-dark(#141414, #f5f5f2);
+  --border-subtle: light-dark(#767670, #6e6e68);
+  --border-hairline: light-dark(#d8d8d0, #32322e);
+
+  /* Signature Warm Apricot accent & dark capsule tokens */
+  --accent: #ff9e57;
+  --accent-hover: #f08d42;
+  --accent-ink: #111111;
+  --accent-text: light-dark(#b54b07, #ff9e57);
+
+  /* Floating dark capsule & high-contrast contact band */
+  --pill-bg: light-dark(#141414, #20201d);
+  --pill-border: light-dark(#141414, #484842);
+  --pill-ink: #f7f7f5;
+  --pill-ink-muted: #c8c8c0;
+
+  /* Hero 3-pillar frosted glass overlay (R-10 owner-approved hero focal accent) */
+  --hero-glass-bg: light-dark(rgba(247, 247, 245, 0.86), rgba(22, 22, 20, 0.86));
+  --hero-glass-featured-bg: light-dark(rgba(242, 240, 234, 0.84), rgba(30, 30, 27, 0.88));
+  --hero-glass-border: light-dark(rgba(17, 17, 17, 0.14), rgba(245, 245, 242, 0.18));
+  --hero-glass-badge-bg: light-dark(#ffffff, #141412);
+
+  /* Semantic feedback colors (never color-only, always paired with text) */
+  --error-ink: light-dark(#b3261e, #ff897d);
+  --error-bg: light-dark(#fdf0ef, #311715);
+  --success-ink: light-dark(#146c2e, #79dd94);
+  --success-bg: light-dark(#edf8f0, #12291a);
+  --focus-ring: light-dark(#b54b07, #ff9e57);
+
+  /* Typography */
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Fluid spacing & scale */
+  --container-max: 1200px;
+  --gutter: clamp(1rem, 3.2vw, 2.5rem);
+  --section-py: clamp(3.25rem, 7vw, 6.5rem);
+
+  /* Deliberate radius hierarchy (R-11) */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  /* Elevation shadows reserved for top-layer / floating elements (R-12) */
+  --shadow-capsule: 0 10px 28px light-dark(rgba(17, 17, 17, 0.14), rgba(0, 0, 0, 0.45));
+  --shadow-hero-glass: 0 16px 40px light-dark(rgba(17, 17, 17, 0.08), rgba(0, 0, 0, 0.42));
+  --shadow-dialog: 0 28px 72px light-dark(rgba(17, 17, 17, 0.24), rgba(0, 0, 0, 0.65));
+}
+
+:root:has(> head > meta[name='color-scheme'][content='dark']) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name='color-scheme'][content='light']) {
+  color-scheme: light;
+}

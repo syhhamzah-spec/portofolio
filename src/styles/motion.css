@@ -1,0 +1,111 @@
+/* ============================================================
+   MODERN DIALOG SCROLL CONTAINMENT (prevent-page-scroll-under-modal-dialog)
+   Never mutate overflow:hidden or position:fixed on html/body.
+   ============================================================ */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background: rgba(12, 12, 11, 0.56);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* ============================================================
+   SCROLL PROGRESS BAR (scroll-progress-indicator)
+   ============================================================ */
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 3px;
+  background: var(--accent);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes grow-scroll-progress {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    .scroll-progress {
+      animation: grow-scroll-progress auto linear;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+/* ============================================================
+   ONE-SHOT HERO ENTRANCE CHOREOGRAPHY (MOTION 3, no endless loops)
+   ============================================================ */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes hero-rise {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .hero-wordmark-wrap {
+    animation: hero-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .hero-portrait-frame {
+    animation: hero-rise 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+  }
+
+  .hero-pillars {
+    animation: hero-rise 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+  }
+}
+
+/* ============================================================
+   SCROLL-DRIVEN SECTION REVEAL (scroll-entry-exit-effects)
+   Declare animation-timeline & animation-range AFTER shorthand.
+   ============================================================ */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes reveal-in-view {
+      from {
+        opacity: 0.25;
+        transform: translateY(22px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .reveal-on-scroll {
+      animation: reveal-in-view auto linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 32%;
+    }
+  }
+}
+
+/* IntersectionObserver fallback states (applied only when native view() unsupported) */
+.reveal-on-scroll.io-pending {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-on-scroll.io-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
