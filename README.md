@@ -2,12 +2,6 @@
 
 Personal portfolio website for **Syahbudin Hamzah Hasan** (Research & Teaching Assistant in Telecommunication Systems, Universitas Pendidikan Indonesia), built with **React 19**, **TypeScript**, and **Vite**.
 
-## Features
-
-- **Bilingual Support (ID / EN):** Instant language toggle across all sections and dialogs.
-- **Adaptive Light & Dark Theme:** Uses modern CSS `color-scheme: light dark`, `light-dark()` tokens, and a two-state override toggle that restores OS sync when reverted.
-- **Interactive Visuals:** Full-page scroll-reactive signal canvas, 3D-tilt Hero pillar cards, interactive MikroTik multi-router segmentation topology, animated RF and fiber-optic project visuals, scroll-spy navigation capsule, and wide-screen side rails.
-- **Accessible Native Modals:** Native `<dialog>` case-study modal and mobile navigation drawer with `closedby="any"` light-dismiss fallback and CSS `overscroll-behavior` scroll containment.
 
 ## Project Structure
 
