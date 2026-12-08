@@ -9,6 +9,12 @@ export type SectionId = 'tentang' | 'rekam-jejak' | 'proyek' | 'sertifikasi' | '
 
 export type ProjectCategory = 'network' | 'rf-optical';
 
+export interface ProjectMediaItem {
+  src: string;
+  caption: LocalizedText;
+  alt: LocalizedText;
+}
+
 export interface ProjectItem {
   id: string;
   index: string;
@@ -22,6 +28,7 @@ export interface ProjectItem {
   highlights: { id: string[]; en: string[] };
   technologies: string[];
   hasTopologyDiagram?: boolean;
+  media: ProjectMediaItem[];
 }
 
 export interface CapabilityItem {

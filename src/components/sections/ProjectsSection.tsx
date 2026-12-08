@@ -7,7 +7,7 @@ import { FiberOpticVisual, SlottedLineVisual } from '@/components/ui/ProjectVisu
 
 interface ProjectsSectionProps {
   lang: Lang;
-  onSelectProject: (project: ProjectItem) => void;
+  onSelectProject: (project: ProjectItem, initialMediaIndex?: number) => void;
 }
 
 type FilterKey = 'all' | ProjectCategory;
@@ -51,7 +51,11 @@ export function ProjectsSection({ lang, onSelectProject }: ProjectsSectionProps)
           <p className="section-lead">{copy.lead}</p>
         </div>
 
-        <div className="filter-bar" role="group" aria-label={lang === 'id' ? 'Filter kategori proyek' : 'Filter project category'}>
+        <div
+          className="filter-bar"
+          role="group"
+          aria-label={lang === 'id' ? 'Filter kategori proyek' : 'Filter project category'}
+        >
           {copy.filters.map((f) => (
             <button
               key={f.key}
@@ -118,16 +122,46 @@ export function ProjectsSection({ lang, onSelectProject }: ProjectsSectionProps)
                       <button
                         type="button"
                         className="btn btn--outline"
-                        onClick={() => onSelectProject(project)}
+                        onClick={() => onSelectProject(project, 0)}
                       >
                         {copy.openCaseStudy}
                       </button>
                     </div>
                   </div>
 
-                  {project.hasTopologyDiagram && <NetworkTopologyDiagram lang={lang} />}
-                  {project.id === 'slotted-line-vswr' && <SlottedLineVisual lang={lang} />}
-                  {project.id === 'fiber-optic-lab-tour' && <FiberOpticVisual lang={lang} />}
+                  <div className="project-visual-col">
+                    {project.hasTopologyDiagram && <NetworkTopologyDiagram lang={lang} />}
+                    {project.id === 'slotted-line-vswr' && <SlottedLineVisual lang={lang} />}
+                    {project.id === 'fiber-optic-lab-tour' && <FiberOpticVisual lang={lang} />}
+
+                    {project.media.length > 0 && (
+                      <div className="project-gallery-block">
+                        <div className="project-gallery-head mono">
+                          <span>{lang === 'id' ? 'DOKUMENTASI FOTO' : 'PROJECT PHOTOS'}</span>
+                          <span>{project.media.length} {lang === 'id' ? 'foto' : 'photos'}</span>
+                        </div>
+                        <div className="project-gallery-strip">
+                          {project.media.map((item, idx) => (
+                            <button
+                              key={item.src}
+                              type="button"
+                              className="project-thumb-btn"
+                              onClick={() => onSelectProject(project, idx)}
+                              aria-label={`${item.caption[lang]} (${idx + 1}/${project.media.length})`}
+                            >
+                              <img
+                                src={item.src}
+                                alt={item.alt[lang]}
+                                loading="lazy"
+                                className="project-thumb-img"
+                              />
+                              <span className="project-thumb-caption">{item.caption[lang]}</span>
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
                 </article>
               ))}
             </div>

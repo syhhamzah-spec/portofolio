@@ -18,7 +18,10 @@ import { CaseStudyDialog } from '@/components/ui/CaseStudyDialog';
 
 export function App() {
   const [lang, setLang] = useState<Lang>('id');
-  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const [selectedProjectState, setSelectedProjectState] = useState<{
+    project: ProjectItem;
+    initialMediaIndex: number;
+  } | null>(null);
 
   const { resolvedScheme, toggleScheme } = useThemeScheme();
   const activeSection = useActiveSection();
@@ -50,7 +53,12 @@ export function App() {
         <Hero lang={lang} />
         <AboutSection lang={lang} />
         <TimelineSection lang={lang} />
-        <ProjectsSection lang={lang} onSelectProject={setSelectedProject} />
+        <ProjectsSection
+          lang={lang}
+          onSelectProject={(project, initialMediaIndex = 0) =>
+            setSelectedProjectState({ project, initialMediaIndex })
+          }
+        />
         <CertificationsSection lang={lang} />
         <ContactSection lang={lang} />
       </main>
@@ -58,9 +66,10 @@ export function App() {
       <Footer lang={lang} />
 
       <CaseStudyDialog
-        project={selectedProject}
+        project={selectedProjectState?.project ?? null}
+        initialMediaIndex={selectedProjectState?.initialMediaIndex ?? 0}
         lang={lang}
-        onClose={() => setSelectedProject(null)}
+        onClose={() => setSelectedProjectState(null)}
       />
 
       <ScrollProgressOrb lang={lang} />

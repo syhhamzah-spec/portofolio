@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { UI_COPY } from '@/data/profile';
 import type { Lang, ProjectItem } from '@/types/portfolio';
 import { useDialogLightDismiss } from '@/hooks';
@@ -7,16 +7,27 @@ import { NetworkTopologyDiagram } from '@/components/ui/NetworkTopologyDiagram';
 
 interface CaseStudyDialogProps {
   project: ProjectItem | null;
+  initialMediaIndex?: number;
   lang: Lang;
   onClose: () => void;
 }
 
-export function CaseStudyDialog({ project, lang, onClose }: CaseStudyDialogProps) {
+export function CaseStudyDialog({
+  project,
+  initialMediaIndex = 0,
+  lang,
+  onClose,
+}: CaseStudyDialogProps) {
   const copy = UI_COPY[lang].projects;
   const dialogRef = useRef<HTMLDialogElement | null>(null);
   const isOpen = project !== null;
+  const [activeMediaIdx, setActiveMediaIdx] = useState(initialMediaIndex);
 
   useDialogLightDismiss(dialogRef, isOpen);
+
+  useEffect(() => {
+    setActiveMediaIdx(initialMediaIndex);
+  }, [project, initialMediaIndex]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -27,6 +38,20 @@ export function CaseStudyDialog({ project, lang, onClose }: CaseStudyDialogProps
       dialog.close();
     }
   }, [isOpen]);
+
+  const mediaList = project?.media ?? [];
+  const safeIdx = mediaList.length > 0 ? Math.min(activeMediaIdx, mediaList.length - 1) : 0;
+  const currentMedia = mediaList[safeIdx];
+
+  const showPrev = () => {
+    if (mediaList.length <= 1) return;
+    setActiveMediaIdx((prev) => (prev - 1 + mediaList.length) % mediaList.length);
+  };
+
+  const showNext = () => {
+    if (mediaList.length <= 1) return;
+    setActiveMediaIdx((prev) => (prev + 1) % mediaList.length);
+  };
 
   return (
     <dialog
@@ -62,6 +87,70 @@ export function CaseStudyDialog({ project, lang, onClose }: CaseStudyDialogProps
           </div>
 
           <div className="dialog-body">
+            {currentMedia && (
+              <div className="modal-gallery">
+                <div className="modal-gallery-stage">
+                  <img
+                    src={currentMedia.src}
+                    alt={currentMedia.alt[lang]}
+                    className="modal-gallery-img"
+                  />
+                </div>
+
+                <div className="modal-gallery-bar">
+                  <div>
+                    <div style={{ fontWeight: 700, fontSize: '0.96rem' }}>
+                      {currentMedia.caption[lang]}
+                    </div>
+                    <div className="mono" style={{ fontSize: '0.78rem', color: 'var(--ink-muted)' }}>
+                      {safeIdx + 1} / {mediaList.length}
+                    </div>
+                  </div>
+
+                  {mediaList.length > 1 && (
+                    <div style={{ display: 'flex', gap: '0.5rem' }}>
+                      <button
+                        type="button"
+                        className="btn btn--outline"
+                        onClick={showPrev}
+                        aria-label={lang === 'id' ? 'Foto sebelumnya' : 'Previous photo'}
+                      >
+                        {lang === 'id' ? 'Sebelumnya' : 'Prev'}
+                      </button>
+                      <button
+                        type="button"
+                        className="btn btn--outline"
+                        onClick={showNext}
+                        aria-label={lang === 'id' ? 'Foto berikutnya' : 'Next photo'}
+                      >
+                        {lang === 'id' ? 'Berikutnya' : 'Next'}
+                      </button>
+                    </div>
+                  )}
+                </div>
+
+                {mediaList.length > 1 && (
+                  <div className="modal-gallery-thumbs" role="group" aria-label={lang === 'id' ? 'Pilih foto dokumentasi' : 'Select documentation photo'}>
+                    {mediaList.map((item, idx) => (
+                      <button
+                        key={item.src}
+                        type="button"
+                        className={`modal-thumb-btn${idx === safeIdx ? ' modal-thumb-btn--active' : ''}`}
+                        aria-pressed={idx === safeIdx}
+                        onClick={() => setActiveMediaIdx(idx)}
+                      >
+                        <img
+                          src={item.src}
+                          alt={item.alt[lang]}
+                          className="modal-thumb-img"
+                        />
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+
             <p className="project-desc">{project.summary[lang]}</p>
 
             {project.hasTopologyDiagram && <NetworkTopologyDiagram lang={lang} />}

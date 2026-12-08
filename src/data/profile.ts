@@ -137,6 +137,56 @@ export const PROFILE = {
         'Network Security',
       ],
       hasTopologyDiagram: true,
+      media: [
+        {
+          src: `${import.meta.env.BASE_URL}assets/projects/pasundan-lapangan-1.jpg`,
+          caption: { id: 'Dokumentasi Lapangan', en: 'Field Documentation' },
+          alt: {
+            id: 'Dokumentasi lapangan pengerjaan infrastruktur jaringan di SMKS Informatika Pasundan',
+            en: 'Field documentation of network infrastructure work at SMKS Informatika Pasundan',
+          },
+        },
+        {
+          src: `${import.meta.env.BASE_URL}assets/projects/pasundan-simulasi-gns3.jpg`,
+          caption: { id: 'Simulasi GNS3', en: 'GNS3 Simulation' },
+          alt: {
+            id: 'Topologi simulasi jaringan multi-router pada GNS3',
+            en: 'Multi-router network simulation topology in GNS3',
+          },
+        },
+        {
+          src: `${import.meta.env.BASE_URL}assets/projects/pasundan-port-ip.jpg`,
+          caption: { id: 'Pengalokasian Port & IP', en: 'Port & IP Allocation' },
+          alt: {
+            id: 'Tabel dan skema pengalokasian port serta alamat IP jaringan SMKS Informatika Pasundan',
+            en: 'Port and IP address allocation plan for SMKS Informatika Pasundan',
+          },
+        },
+        {
+          src: `${import.meta.env.BASE_URL}assets/projects/pasundan-simulasi.jpg`,
+          caption: { id: 'Simulasi Jaringan', en: 'Network Simulation' },
+          alt: {
+            id: 'Pengujian simulasi konfigurasi jaringan ujian TKA',
+            en: 'Network configuration simulation test for TKA examination',
+          },
+        },
+        {
+          src: `${import.meta.env.BASE_URL}assets/projects/pasundan-lapangan-2.jpg`,
+          caption: { id: 'Dokumentasi Lapangan (Lab)', en: 'Field Documentation (Lab)' },
+          alt: {
+            id: 'Dokumentasi implementasi jaringan di laboratorium komputer SMKS Informatika Pasundan',
+            en: 'Field documentation inside the computer laboratory at SMKS Informatika Pasundan',
+          },
+        },
+        {
+          src: `${import.meta.env.BASE_URL}assets/projects/pasundan-serah-terima-pks.jpg`,
+          caption: { id: 'Serah Terima PKS', en: 'PKS Handover' },
+          alt: {
+            id: 'Dokumentasi serah terima Perjanjian Kerja Sama (PKS) proyek SMKS Informatika Pasundan',
+            en: 'Cooperation Agreement (PKS) handover documentation for SMKS Informatika Pasundan',
+          },
+        },
+      ],
     },
     {
       id: 'slotted-line-vswr',
@@ -176,6 +226,24 @@ export const PROFILE = {
         'Standing Waves',
         'Microwave Engineering',
       ],
+      media: [
+        {
+          src: `${import.meta.env.BASE_URL}assets/projects/slotted-line-setup.jpg`,
+          caption: { id: 'Slotted Line', en: 'Slotted Line' },
+          alt: {
+            id: 'Rangkaian lengkap pengukuran gelombang berdiri slotted line di laboratorium RF',
+            en: 'Complete slotted-line standing-wave measurement bench in the RF laboratory',
+          },
+        },
+        {
+          src: `${import.meta.env.BASE_URL}assets/projects/slotted-line-components.jpg`,
+          caption: { id: 'Komponen Slotted Line', en: 'Slotted Line Components' },
+          alt: {
+            id: 'Komponen mekanis dan konektor RF pada perangkat slotted line',
+            en: 'Mechanical components and RF connectors of the slotted-line assembly',
+          },
+        },
+      ],
     },
     {
       id: 'fiber-optic-lab-tour',
@@ -213,6 +281,32 @@ export const PROFILE = {
         'Optical Communication',
         'Fiber Optic Infrastructure',
         'Telecommunications Lab',
+      ],
+      media: [
+        {
+          src: `${import.meta.env.BASE_URL}assets/projects/fiber-optic-installation.jpg`,
+          caption: { id: 'Instalasi Kabel Fiber Optik', en: 'Fiber Optic Cable Installation' },
+          alt: {
+            id: 'Pemasangan dan penataan kabel fiber optik di laboratorium telekomunikasi UPI',
+            en: 'Fiber-optic cable installation and routing in the UPI telecommunications laboratory',
+          },
+        },
+        {
+          src: `${import.meta.env.BASE_URL}assets/projects/fiber-optic-exhibition-1.jpg`,
+          caption: { id: 'Pameran Laboratorium 1', en: 'Laboratory Exhibition 1' },
+          alt: {
+            id: 'Demonstrasi jaringan fiber optik saat acara Laboratory Tour UPI',
+            en: 'Fiber-optic network live demonstration during the UPI Laboratory Tour',
+          },
+        },
+        {
+          src: `${import.meta.env.BASE_URL}assets/projects/fiber-optic-exhibition-2.jpg`,
+          caption: { id: 'Pameran Laboratorium 2', en: 'Laboratory Exhibition 2' },
+          alt: {
+            id: 'Dokumentasi pameran dan penjelasan teknologi optik kepada pengunjung lab',
+            en: 'Exhibition showcase introducing optical communication technology to visitors',
+          },
+        },
       ],
     },
   ] as ProjectItem[],

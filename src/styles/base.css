@@ -2124,3 +2124,135 @@ main,
     animation: none;
   }
 }
+
+/* ============================================================
+   PROJECT PHOTO GALLERIES (Card Strips & Modal Lightbox)
+   ============================================================ */
+.project-visual-col {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.project-gallery-block {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.project-gallery-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.74rem;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+}
+
+.project-gallery-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 0.65rem;
+}
+
+.project-thumb-btn {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  background: var(--bg-muted);
+  overflow: hidden;
+  cursor: pointer;
+  text-align: left;
+  min-height: 44px;
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+.project-thumb-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-text);
+}
+
+.project-thumb-img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.project-thumb-caption {
+  padding: 0.35rem 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.modal-gallery {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.modal-gallery-stage {
+  background: var(--bg-muted);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  max-height: 420px;
+}
+
+.modal-gallery-img {
+  width: 100%;
+  max-height: 420px;
+  object-fit: contain;
+  display: block;
+}
+
+.modal-gallery-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.modal-gallery-thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.modal-thumb-btn {
+  width: 68px;
+  height: 52px;
+  padding: 0;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--border-hairline);
+  background: var(--bg-muted);
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.16s ease, transform 0.16s ease;
+}
+
+.modal-thumb-btn:hover {
+  border-color: var(--border-strong);
+}
+
+.modal-thumb-btn--active {
+  border-color: var(--accent-text);
+  transform: translateY(-1px);
+}
+
+.modal-thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
